@@ -77,8 +77,8 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 			'title'       => __( 'About Us page', 'ramsetu' ),
 			'description' => __( 'Leadership and advisors are managed under "Team & Advisors"; partner logos under "Lending Partners" in the dashboard menu. Roadmap: one phase per line, as "Phase title | description".', 'ramsetu' ),
 			'fields'      => array(
-				'about_hero'     => array( __( 'Page heading', 'ramsetu' ), 'text' ),
-				'about_intro'    => array( __( 'About RamSetu', 'ramsetu' ), 'textarea' ),
+				'about_hero'     => array( __( 'Page heading (empty = just "About Us")', 'ramsetu' ), 'text' ),
+				'about_intro'    => array( __( 'About RamSetu intro (empty = hidden)', 'ramsetu' ), 'textarea' ),
 				'about_vision'   => array( __( 'Our Vision', 'ramsetu' ), 'textarea' ),
 				'about_mission'  => array( __( 'Our Mission', 'ramsetu' ), 'textarea' ),
 				'about_presence' => array( __( 'Our Presence', 'ramsetu' ), 'textarea' ),

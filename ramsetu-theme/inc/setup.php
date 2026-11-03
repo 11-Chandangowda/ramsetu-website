@@ -807,3 +807,13 @@ add_action( 'init', function () {
 	}
 	update_option( 'rs_1140_done', 1 );
 }, 40 );
+
+/** 1.15.0 (Nov): the "A trusted bridge…" heading and intro text are removed from About Us. */
+add_action( 'init', function () {
+	if ( ! get_option( 'rs_setup_done' ) || get_option( 'rs_1150_done' ) ) {
+		return;
+	}
+	remove_theme_mod( 'rs_about_hero' );
+	remove_theme_mod( 'rs_about_intro' );
+	update_option( 'rs_1150_done', 1 );
+}, 40 );

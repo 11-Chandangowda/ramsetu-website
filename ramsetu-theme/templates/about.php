@@ -5,30 +5,37 @@
 defined( 'ABSPATH' ) || exit;
 get_header();
 
-rs_page_hero( __( 'About Us', 'ramsetu' ), rs_mod( 'about_hero' ), '', 'green', 'about' );
+$about_hero = trim( (string) rs_mod( 'about_hero' ) );
+rs_page_hero( $about_hero ? __( 'About Us', 'ramsetu' ) : '', $about_hero ? $about_hero : __( 'About Us', 'ramsetu' ), '', 'green', 'about' );
+$paras = rs_paras( 'about_intro' );
+$body  = '';
+while ( have_posts() ) {
+	the_post();
+	if ( trim( get_the_content() ) ) {
+		ob_start();
+		the_content();
+		$body = ob_get_clean();
+	}
+}
 ?>
 
+<?php if ( $paras || $body ) : ?>
 <section class="section">
 	<div class="container about-intro">
 		<?php
-		$paras = rs_paras( 'about_intro' );
 		foreach ( $paras as $k => $p ) {
-			printf( '<p class="%s">%s</p>', 0 === $k ? 'lead lead--xl' : 'lead', esc_html( $p ) );
+			printf( '<p class="%s">%s</p>', 0 === $k ? 'lead lead--xl' : 'lead', rs_bold( $p ) );
 		}
-		?>
-		<p class="disclaimer"><?php echo esc_html( rs_mod( 'loans_disclaimer' ) ); ?></p>
-		<?php
-		while ( have_posts() ) {
-			the_post();
-			if ( trim( get_the_content() ) ) {
-				echo '<div class="prose">';
-				the_content();
-				echo '</div>';
-			}
+		if ( $paras ) {
+			printf( '<p class="disclaimer">%s</p>', esc_html( rs_mod( 'loans_disclaimer' ) ) );
+		}
+		if ( $body ) {
+			echo '<div class="prose">' . $body . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- page content from the editor
 		}
 		?>
 	</div>
 </section>
+<?php endif; ?>
 
 <section class="section section--tint" id="vision">
 	<div class="container vm">
