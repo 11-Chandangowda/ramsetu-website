@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 
 $about_hero = trim( (string) rs_mod( 'about_hero' ) );
-rs_page_hero( $about_hero ? __( 'About Us', 'ramsetu' ) : '', $about_hero ? $about_hero : __( 'About Us', 'ramsetu' ), '', 'green', 'about' );
+rs_page_hero( $about_hero ? __( 'About Us', 'ramsetu' ) : '', $about_hero ? $about_hero : __( 'About Us', 'ramsetu' ), '', 'green', rs_mod( 'hero_about_image' ) ? 'about' : '' ); // background photo only when one is chosen in Customize
 $paras = rs_paras( 'about_intro' );
 $body  = '';
 while ( have_posts() ) {
@@ -99,6 +99,35 @@ while ( have_posts() ) {
 	</div>
 </section>
 
+<?php
+$sp_title = trim( (string) rs_mod( 'partners_title' ) );
+$sp_items = array();
+foreach ( array( 1 => 'partner-ambit', 2 => 'partner-vridhi' ) as $n => $file ) {
+	$cap = trim( (string) rs_mod( "sp{$n}_caption" ) );
+	$img = $cap ? rs_photo( "sp{$n}_image", $file, $cap, 'gallery__img', '(max-width: 700px) 90vw, 480px' ) : '';
+	if ( $img ) {
+		$sp_items[] = array( $img, $cap );
+	}
+}
+?>
+<?php if ( $sp_title && $sp_items ) : ?>
+<section class="section" id="strategic-partners">
+	<div class="container">
+		<div class="section__head">
+			<h2 class="h2"><?php echo esc_html( $sp_title ); ?></h2>
+		</div>
+		<div class="gallery gallery--partners">
+			<?php foreach ( $sp_items as $ph ) : ?>
+				<figure class="gallery__item">
+					<div class="gallery__frame gallery__frame--tall"><?php echo $ph[0]; // phpcs:ignore ?></div>
+					<figcaption class="gallery__caption"><?php echo esc_html( $ph[1] ); ?></figcaption>
+				</figure>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+<?php endif; ?>
+
 <?php $supporters = rs_team( 'supporter' ); ?>
 <?php if ( $supporters ) : ?>
 <section class="section section--tint" id="supporters">
@@ -112,7 +141,16 @@ while ( have_posts() ) {
 				<?php
 				$category = get_post_meta( $p->ID, '_rs_designation', true );
 				$is_logo  = false !== stripos( $p->post_title, 'Institute' );
-				$extra    = rs_supporter_extra_photo( $p->post_title );
+				$photos   = array();
+				if ( $is_logo ) {
+					foreach ( array( 1 => 'sit-principal', 2 => 'sit-faculty' ) as $n => $file ) {
+						$cap = trim( (string) rs_mod( "sit_caption{$n}" ) );
+						$img = $cap ? rs_photo( "sit_photo{$n}", $file, $cap, 'gallery__img', '(max-width: 700px) 90vw, 360px' ) : '';
+						if ( $img ) {
+							$photos[] = array( $img, $cap );
+						}
+					}
+				}
 				?>
 				<article class="supporter">
 					<?php if ( $category ) : ?><h3 class="supporter__category"><?php echo esc_html( $category ); ?></h3><?php endif; ?>
@@ -132,11 +170,15 @@ while ( have_posts() ) {
 						<?php if ( trim( $p->post_content ) ) : ?>
 							<div class="leader__bio"><?php echo wp_kses_post( wpautop( $p->post_content ) ); ?></div>
 						<?php endif; ?>
-						<?php if ( $extra ) : ?>
-							<figure class="supporter__photo">
-								<img src="<?php echo esc_url( $extra ); ?>" alt="<?php esc_attr_e( 'Sanjeev Verma, Founder, MD & CEO of RamSetu, with the faculty of Siddaganga Institute of Technology', 'ramsetu' ); ?>" width="1200" height="750" loading="lazy">
-								<figcaption><?php esc_html_e( 'Sanjeev Verma, Founder, MD & CEO, with the faculty of Siddaganga Institute of Technology', 'ramsetu' ); ?></figcaption>
-							</figure>
+						<?php if ( $photos ) : ?>
+							<div class="gallery gallery--supporter">
+								<?php foreach ( $photos as $ph ) : ?>
+									<figure class="gallery__item">
+										<div class="gallery__frame gallery__frame--wide"><?php echo $ph[0]; // phpcs:ignore ?></div>
+										<figcaption class="gallery__caption"><?php echo esc_html( $ph[1] ); ?></figcaption>
+									</figure>
+								<?php endforeach; ?>
+							</div>
 						<?php endif; ?>
 					</div>
 				</article>

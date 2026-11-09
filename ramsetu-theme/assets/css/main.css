@@ -1142,3 +1142,20 @@ body.home .hb { background: #fff; }
 .supporter__photo img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow); }
 .supporter__photo figcaption { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
 @media (max-width: 560px) { .supporter__photo { grid-column: 1; } }
+
+/* ---------- About Us: photo galleries (1.16.0) ---------- */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+.gallery__item { margin: 0; }
+.gallery__frame { border-radius: 16px; overflow: hidden; background: var(--line); box-shadow: var(--shadow); }
+.gallery__frame--wide { aspect-ratio: 4 / 3; }
+.gallery__frame--tall { aspect-ratio: 4 / 5; }
+.gallery__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery__caption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.gallery--supporter { grid-column: 2; margin-top: 8px; max-width: 760px; }
+.gallery--partners { max-width: 900px; margin-inline: auto; }
+.gallery--partners .gallery__caption { font-size: 15px; text-align: center; }
+@media (max-width: 560px) {
+  .gallery--supporter { grid-column: 1; grid-template-columns: 1fr; }
+  .gallery--partners { grid-template-columns: 1fr; }
+}
+#strategic-partners .section__head { text-align: center; margin-inline: auto; }

@@ -817,3 +817,28 @@ add_action( 'init', function () {
 	remove_theme_mod( 'rs_about_intro' );
 	update_option( 'rs_1150_done', 1 );
 }, 40 );
+
+/**
+ * 1.16.0 (About Us, Nov): no banner photo unless one is chosen again in Customize; photos for
+ * Ajay Shah and Bipin Oberoi.
+ */
+add_action( 'init', function () {
+	if ( ! get_option( 'rs_setup_done' ) || get_option( 'rs_1160_done' ) || ! post_type_exists( 'rs_team' ) ) {
+		return;
+	}
+	remove_theme_mod( 'rs_hero_about_image' );
+	$photos = array( 'Ajay' => 'advisor-ajay-shah.jpg', 'Bipin' => 'advisor-bipin-oberoi.jpg' );
+	$all    = get_posts( array( 'post_type' => 'rs_team', 'posts_per_page' => 200, 'post_status' => 'any' ) );
+	foreach ( $photos as $word => $file ) {
+		foreach ( $all as $p ) {
+			if ( false !== stripos( $p->post_title, $word ) && ! has_post_thumbnail( $p ) ) {
+				$id = rs_import_bundled_image( 'people/' . $file, $p->post_title . ', Advisor', $p->ID );
+				if ( $id ) {
+					set_post_thumbnail( $p, $id );
+				}
+				break;
+			}
+		}
+	}
+	update_option( 'rs_1160_done', 1 );
+}, 41 );
