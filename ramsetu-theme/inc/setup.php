@@ -842,3 +842,45 @@ add_action( 'init', function () {
 	}
 	update_option( 'rs_1160_done', 1 );
 }, 41 );
+
+/**
+ * 1.17.0 (Compliance, Dec): the four RamSetu policies are listed under Policies as their own pages,
+ * each with a PDF download. Existing pages are left alone, so edits made in WordPress are kept.
+ */
+function rs_policy_docs() {
+	return array(
+		array( 'Fair Practices and Customer Communication Policy', 'fair-practices-customer-communication-policy', 'Ensures customers always know who their lender is and what their loan costs, that RamSetu takes no money from them, and that every interaction is honest, respectful and transparent.' ),
+		array( 'Anti-Money Laundering and Fraud Prevention Policy', 'aml-fraud-prevention-policy', 'Sets out how RamSetu prevents its sourcing channel from being misused for money laundering, identity fraud or loan fraud, and how concerns are escalated to its Lending Partners.' ),
+		array( 'Data Privacy and Information Security Policy', 'data-privacy-information-security-policy', 'Sets out how RamSetu collects, uses, stores, shares and protects customers\' personal data, in line with the Digital Personal Data Protection Act, 2023 and the RBI Digital Lending Directions, 2025.' ),
+		array( 'KYC Verification Policy', 'kyc-verification-policy', 'Sets the standards RamSetu follows when collecting and verifying Know Your Customer (KYC) documents on behalf of its Lending Partners, so every file reaching a Lending Partner is complete, authentic and unaltered.' ),
+	);
+}
+
+add_action( 'init', function () {
+	if ( ! get_option( 'rs_setup_done' ) || get_option( 'rs_1170_done' ) ) {
+		return;
+	}
+	$policies = get_page_by_path( 'policies' );
+	if ( ! $policies ) {
+		return;
+	}
+	foreach ( rs_policy_docs() as $doc ) {
+		list( $title, $slug, $summary ) = $doc;
+		$existing = get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'post_parent' => $policies->ID, 'name' => $slug, 'posts_per_page' => 1 ) );
+		if ( $existing ) {
+			continue;
+		}
+		$url     = get_template_directory_uri() . '/assets/docs/' . $slug . '.pdf';
+		$content = '<!-- wp:paragraph --><p>' . esc_html( $summary ) . '</p><!-- /wp:paragraph -->'
+			. '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link" href="' . esc_url( $url ) . '" download>' . esc_html__( 'Download PDF', 'ramsetu' ) . '</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
+		wp_insert_post( array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => $title,
+			'post_name'    => $slug,
+			'post_parent'  => $policies->ID,
+			'post_content' => $content,
+		) );
+	}
+	update_option( 'rs_1170_done', 1 );
+}, 42 );
