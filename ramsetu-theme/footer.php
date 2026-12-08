@@ -78,7 +78,7 @@
 
 	<div class="site-footer__legal">
 		<div class="container">
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> RamSetu Financial Service Private Limited</p>
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> RamSetu Financial Service Private Limited<?php if ( rs_mod( 'credit' ) ) : ?><span class="site-footer__credit"><?php echo esc_html( rs_mod( 'credit' ) ); ?></span><?php endif; ?></p>
 			<p class="site-footer__ids">
 				<?php if ( rs_mod( 'cin' ) ) : ?><span>CIN: <?php echo esc_html( rs_mod( 'cin' ) ); ?></span><?php endif; ?>
 				<?php if ( rs_mod( 'gst' ) ) : ?><span>GST: <?php echo esc_html( rs_mod( 'gst' ) ); ?></span><?php endif; ?>

@@ -25,6 +25,7 @@ function rs_defaults() {
 		'hq_address'       => "2501, Plan S – Business Park,\nNavi Mumbai – 400706",
 		'cin'              => 'U66190MR2026PTC477695',
 		'gst'              => '27AAPCR9978L1Z2',
+		'credit'           => 'Powered by Chandan Gowda',
 		'grievance_name'   => 'Aaditya Somani',
 		'grievance_phone'  => '9828582261',
 		'grievance_email'  => 'aaditya.s@ramsetufin.com',

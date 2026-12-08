@@ -1159,3 +1159,7 @@ body.home .hb { background: #fff; }
   .gallery--partners { grid-template-columns: 1fr; }
 }
 #strategic-partners .section__head { text-align: center; margin-inline: auto; }
+
+/* Footer credit (1.18.0) */
+.site-footer__credit::before { content: '\00b7'; margin: 0 8px; }
+@media (max-width: 600px) { .site-footer__credit { display: block; margin-top: 4px; } .site-footer__credit::before { content: none; } }
