@@ -78,7 +78,19 @@
 
 	<div class="site-footer__legal">
 		<div class="container">
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> RamSetu Financial Service Private Limited<?php if ( rs_mod( 'credit' ) ) : ?><span class="site-footer__credit"><?php echo esc_html( rs_mod( 'credit' ) ); ?></span><?php endif; ?></p>
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> RamSetu Financial Service Private Limited<?php if ( rs_mod( 'credit' ) ) : ?><span class="site-footer__credit"><?php
+				$credit      = rs_mod( 'credit' );
+				$credit_url  = rs_mod( 'credit_url' );
+				$credit_name = 'Chandan Gowda';
+				if ( $credit_url && false !== strpos( $credit, $credit_name ) ) {
+					$link = '<a href="' . esc_url( $credit_url ) . '" target="_blank" rel="noopener">' . esc_html( $credit_name ) . '</a>';
+					echo str_replace( esc_html( $credit_name ), $link, esc_html( $credit ) ); // phpcs:ignore
+				} elseif ( $credit_url ) {
+					echo '<a href="' . esc_url( $credit_url ) . '" target="_blank" rel="noopener">' . esc_html( $credit ) . '</a>';
+				} else {
+					echo esc_html( $credit );
+				}
+				?></span><?php endif; ?></p>
 			<p class="site-footer__ids">
 				<?php if ( rs_mod( 'cin' ) ) : ?><span>CIN: <?php echo esc_html( rs_mod( 'cin' ) ); ?></span><?php endif; ?>
 				<?php if ( rs_mod( 'gst' ) ) : ?><span>GST: <?php echo esc_html( rs_mod( 'gst' ) ); ?></span><?php endif; ?>

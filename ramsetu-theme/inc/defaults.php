@@ -26,6 +26,7 @@ function rs_defaults() {
 		'cin'              => 'U66190MR2026PTC477695',
 		'gst'              => '27AAPCR9978L1Z2',
 		'credit'           => 'Powered by Chandan Gowda',
+		'credit_url'       => 'https://www.linkedin.com/in/chandan-gowda-vg-a76875265/',
 		'grievance_name'   => 'Aaditya Somani',
 		'grievance_phone'  => '9828582261',
 		'grievance_email'  => 'aaditya.s@ramsetufin.com',

@@ -25,6 +25,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 				'cin'              => array( __( 'CIN', 'ramsetu' ), 'text' ),
 				'gst'              => array( __( 'GST', 'ramsetu' ), 'text' ),
 				'credit'           => array( __( 'Footer credit (empty = hidden)', 'ramsetu' ), 'text' ),
+				'credit_url'       => array( __( 'Footer credit link (empty = no link)', 'ramsetu' ), 'url' ),
 				'grievance_name'   => array( __( 'Grievance Redressal Officer – name', 'ramsetu' ), 'text' ),
 				'grievance_phone'  => array( __( 'Grievance Officer – phone', 'ramsetu' ), 'text' ),
 				'grievance_email'  => array( __( 'Grievance Officer – email', 'ramsetu' ), 'email' ),
